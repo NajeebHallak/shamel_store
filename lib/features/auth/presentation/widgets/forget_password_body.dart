@@ -20,7 +20,7 @@ class ForgetPasswordBody extends StatelessWidget {
       child: Center(
         child: Container(
           padding: Consts.kPadding,
-          width: AppResponsive.w(80),
+          width: AppResponsive.setWidth(80),
           decoration: BoxDecoration(
             borderRadius: Consts.kBorderRadius,
 

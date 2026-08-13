@@ -46,7 +46,7 @@ class CoffeeCardContent extends StatelessWidget {
                   top: Consts.kBorderCircularSheet,
                 ),
                 image: DecorationImage(
-                  image: NetworkImage(coffeeImages),
+                  image: AssetImage(coffeeImages),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -60,10 +60,9 @@ class CoffeeCardContent extends StatelessWidget {
               children: [
                 Text(
                   coffees,
-                  style: AppTextStyle.textStyleTitle(context).copyWith(
-                    fontWeight: FontWeight.bold,
-                    fontSize: AppFontSize.bodyLarge,
-                  ),
+                  style: AppTextStyle.textStyleTitle(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.bold, fontSize: 16.rSp),
                 ),
                 AppGap.h4,
                 Text(

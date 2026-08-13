@@ -34,7 +34,7 @@ class ContentAlertDialog extends StatelessWidget {
             return null;
           },
         ),
-        AppGap.h15,
+        AppGap.h16,
 
         // 2️⃣ حقل تعديل الايميل
         ChangePasswordInAccountTextFormField(

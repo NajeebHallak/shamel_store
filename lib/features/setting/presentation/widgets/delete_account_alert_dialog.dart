@@ -1,3 +1,4 @@
+import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/localization/l10n/app_localizations.dart';
 import 'package:al_attrash/core/router/app_page_name.dart';
 import 'package:al_attrash/core/services/cache_helper.dart';
@@ -6,7 +7,6 @@ import 'package:al_attrash/core/utils/consts.dart';
 import 'package:al_attrash/core/wigets/custom_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 
 class DeleteAccountAlertDialog extends StatelessWidget {
   const DeleteAccountAlertDialog({
@@ -63,11 +63,14 @@ class DeleteAccountAlertDialog extends StatelessWidget {
           widthFactor: 0.5,
           text: l10n.confirm,
           onPressed: () async {
-            await CacheHelper.removeData(key: Consts.kEmailKye);
+            // await CacheHelper.removeData(key: Consts.kEmailKye);
             await CacheHelper.removeData(key: Consts.kNameKye);
-            await CacheHelper.removeData(key: Consts.kNumberKye);
+            // await CacheHelper.removeData(key: Consts.kNumberKye);
             await CacheHelper.removeData(key: Consts.kPasswordKye);
-            GoRouter.of(context).go(AppPageName.loInPage);
+            await CacheHelper.removeData(key: Consts.kTheToken);
+            await CacheHelper.removeData(key: Consts.kTheUserId);
+            await CacheHelper.removeData(key: Consts.kIsAdmin);
+            GoRouter.of(context).go(AppPageName.logInPage);
           },
           color: colorScheme.error,
         ),

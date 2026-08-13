@@ -23,7 +23,7 @@ class CustomElevatedButton extends StatelessWidget {
     return FractionallySizedBox(
       widthFactor: widthFactor ?? 0.9,
       child: SizedBox(
-        height: Consts.kHeightButtons, // ارتفاع مريح وأنيق للزر الصغير
+        height: Consts.kHeightButtonsTitle, // ارتفاع مريح وأنيق للزر الصغير
         child: ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(

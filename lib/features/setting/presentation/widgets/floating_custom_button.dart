@@ -26,11 +26,11 @@ class FloatingCustomButton extends StatelessWidget {
     // في الدارك مود: لون حاوية بارزة لتبدو كأنها تطفو فوق Scaffold
 
     return Container(
-      width: AppResponsive.w(85),
+      width: MediaQuery.of(context).size.width * 0.85,
       height: Consts.kHeightButtonsTitle,
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer, // 👈 التنسيق المأخوذ من الثيم
-        borderRadius: AppRadius.kBorderRadiusLarge,
+        borderRadius: Consts.kBorderRadius,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(

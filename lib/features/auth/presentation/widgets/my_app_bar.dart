@@ -23,7 +23,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: Center(
             child: SizedBox(
               // height: MediaQuery.of(context).size.height * 0.8,
-              width: AppResponsive.w(60),
+              width: 60.rW,
               child: Image.asset('assets/images/logo.png', fit: BoxFit.cover),
             ),
             //  Text(

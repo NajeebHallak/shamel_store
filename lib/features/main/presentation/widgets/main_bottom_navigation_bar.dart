@@ -1,6 +1,8 @@
 import 'package:al_attrash/core/utils/consts.dart';
-import 'package:al_attrash/features/main/presentation/widgets/bloc_builder_bottom_navigation_bar.dart';
+import 'package:al_attrash/features/main/presentation/cubit/main_layout_cubit.dart';
+import 'package:al_attrash/features/main/presentation/widgets/custom_bottom-navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MainBottomNavigationBar extends StatelessWidget {
   const MainBottomNavigationBar({super.key});
@@ -31,7 +33,12 @@ class MainBottomNavigationBar extends StatelessWidget {
             splashColor: Colors.transparent, // إلغاء التوهج الفضي
             highlightColor: colorScheme.primary.withValues(alpha: 0.15),
           ),
-          child: BlocBuilderBottomNavigationBar(),
+          child: CustomBottomNavigationBar(
+            onTap: (index) {
+              BlocProvider.of<MainLayoutCubit>(context).emitChangePage(index);
+            },
+          ),
+          //  BlocBuilderBottomNavigationBar(),
         ),
       ),
     );

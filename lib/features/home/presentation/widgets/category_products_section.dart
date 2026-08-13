@@ -1,8 +1,7 @@
-import 'package:al_attrash/features/home/presentation/widgets/category_product_card.dart';
-import 'package:flutter/material.dart';
-import 'package:al_attrash/core/utils/consts.dart';
 import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/utils/app_text_style.dart';
+import 'package:al_attrash/core/utils/consts.dart';
+import 'package:flutter/material.dart';
 
 class CategoryProductsSection extends StatelessWidget {
   const CategoryProductsSection({super.key});
@@ -12,7 +11,7 @@ class CategoryProductsSection extends StatelessWidget {
     // بيانات تجريبية ثابتة مؤقتاً حتى يتم ربط الكيوبت
     const String selectedCategoryTitle = 'ماكينة الاسبريسو';
     const String dummyImage =
-        'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=200';
+        'assets/images/Banner_crema-scaled_4791571d-b6c3-45b1-9a85-a1e17a9dc6a3.webp';
 
     final products = List.generate(
       50,
@@ -29,7 +28,7 @@ class CategoryProductsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppGap.h30,
+          AppGap.h32,
           Text(
             'منتجات $selectedCategoryTitle',
             style: AppTextStyle.textStyleTitleBold(
@@ -48,8 +47,9 @@ class CategoryProductsSection extends StatelessWidget {
               childAspectRatio: 0.62, // متناسق مع التصميم الطولي للبطاقة
             ),
             itemBuilder: (context, index) {
-              final product = products[index];
-              return CategoryProductCard(product: product);
+              return null;
+
+              // return CategoryProductCard();
             },
           ),
         ],

@@ -18,7 +18,7 @@ class ChangePasswordBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
 
           children: [
-            AppGap.h35,
+            AppGap.h32,
             PageHeaderTile(
               icon: Icons.shield,
               textTitle: l10n.changePassword,

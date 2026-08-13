@@ -20,7 +20,7 @@ class VerifyAccountBody extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(height: AppResponsive.h(20)),
+            AppGap.h20,
             Text(
               l10n.verifyYourAccount,
               style: AppTextStyle.textStyleTitleBold(context),
@@ -38,7 +38,8 @@ class VerifyAccountBody extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTextStyle.textStylelabel(context),
             ),
-            AppGap.h50,
+            AppGap.h32,
+            AppGap.h24,
 
             OtpVerificationWidget(
               onCompleted: (value) {

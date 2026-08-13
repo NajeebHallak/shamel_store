@@ -3,11 +3,11 @@ import 'package:flutter/material.dart'
     show BorderRadius, EdgeInsetsGeometry, Radius;
 
 class Consts {
-  static BorderRadius kBorderRadius = AppRadius.kBorderRadiusLarge;
+  static BorderRadius kBorderRadius = AppRadius.kRadiusLarge16;
   static Radius kBorderCircularSheet = const Radius.circular(
     16.0,
   ); // Keeps standard for sheets if not using AppRadius
-  static EdgeInsetsGeometry kPadding = AppPaddings.screenPadding;
+  static EdgeInsetsGeometry kPadding = EdgeInsetsGeometry.all(16.rW);
   static double kSizedIcon = 21.rW;
   static double kSizedIconTitle = 30.rW;
   static double kHeightButtonsTitle = 54.rH;
@@ -15,5 +15,8 @@ class Consts {
   static String kPasswordKye = 'passwor_key';
   static String kEmailKye = 'email_key';
   static String kNameKye = 'name_key';
-  static String kNumberKye = 'number_key';
+
+  static String kIsAdmin = 'isAdmin';
+  static String kTheUserId = 'kTheUserId';
+  static String kTheToken = 'the_token';
 }

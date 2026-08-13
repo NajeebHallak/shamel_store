@@ -17,8 +17,8 @@ class ShowAndHidePassword extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         SizedBox(
-          width: AppResponsive.w(41),
-          height: 45.rH,
+          width: MediaQuery.of(context).size.width * 0.45,
+          height: 52.rH,
           child: CustomElevatedButton(
             text: text,
             onPressed: onPressed,

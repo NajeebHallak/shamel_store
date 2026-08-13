@@ -59,7 +59,7 @@ class SelectionBottomSheetContent extends StatelessWidget {
 
             // Title
             Text(title, style: AppTextStyle.textStyleTitleBold(context)),
-            AppGap.h30,
+            AppGap.h32,
 
             // Option 1
             AppSelectionButton(
@@ -67,7 +67,7 @@ class SelectionBottomSheetContent extends StatelessWidget {
               isSelected: isSelectedOne,
               onTap: onTapOne,
             ),
-            AppGap.h30,
+            AppGap.h32,
 
             // Option 2
             AppSelectionButton(

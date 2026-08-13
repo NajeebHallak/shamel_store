@@ -127,7 +127,7 @@ class _ChangePasswordFieldsSectionState
                 });
               },
             ),
-            AppGap.h30,
+            AppGap.h32,
             CustomElevatedButton(
               text: l10n.changePassword,
               onPressed: _submitForm,

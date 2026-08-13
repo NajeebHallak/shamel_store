@@ -19,7 +19,7 @@ class VerifyCodeBody extends StatelessWidget {
       child: Center(
         child: Container(
           padding: Consts.kPadding,
-          width: AppResponsive.w(80),
+          width: 80.rW,
           decoration: BoxDecoration(
             borderRadius: Consts.kBorderRadius,
             border: Border.all(color: Theme.of(context).colorScheme.primary),
@@ -41,7 +41,7 @@ class VerifyCodeBody extends StatelessWidget {
                 size: 45.rW,
                 color: Theme.of(context).colorScheme.primary,
               ),
-              AppGap.h30,
+              AppGap.h32,
 
               Text(
                 l10n.checkPhoneAndEnterCode,

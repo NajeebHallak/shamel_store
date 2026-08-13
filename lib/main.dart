@@ -1,32 +1,51 @@
 import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/localization/l10n/app_localizations.dart';
 import 'package:al_attrash/core/localization/localization_cubit/localization_cubit.dart';
-import 'package:al_attrash/core/localization/localization_cubit/localization_state.dart';
 import 'package:al_attrash/core/router/router.dart';
 import 'package:al_attrash/core/services/cache_helper.dart';
 import 'package:al_attrash/core/theme/app_theme.dart';
+import 'package:al_attrash/core/utils/server_locator_get_it.dart';
+import 'package:al_attrash/features/favorites/data/repository/favorites_repoImpl.dart';
+import 'package:al_attrash/features/favorites/presentation/cubit/favorites/favorites_cubit.dart';
+import 'package:al_attrash/features/order/presentation/cubit/cart/cart_cubit.dart';
 import 'package:al_attrash/features/setting/presentation/cubit/theme_cubit/theme_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
+  // 1. ضمان تهيئة محرك فلاتر قبل أي عملية async
   WidgetsFlutterBinding.ensureInitialized();
 
-  // تهيئة الأبعاد الأولية قبل بناء الـ MaterialApp لتفادي خطأ LateInitializationError في الـ Theme
-  AppResponsive.initWithoutContext();
+  // 2. انتظار انتهاء تهيئة SharedPreferences
 
-  // تهيئة كلاس التخزين
   await CacheHelper.init();
+  WidgetsFlutterBinding.ensureInitialized();
+  // 👈 تأكد من استدعاء دالة التهيئة هنا!
+  serverLacator();
+  // ⚡ 1. تهيئة الأبعاد مرة واحدة فقط هنا في البداية
+  AppResponsive.init(baseWidth: 375, baseHeight: 812);
+
+  await dotenv.load(fileName: ".env");
+
+  await Supabase.initialize(
+    url: dotenv.env['SUPABASE_URL']!,
+    anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
+  );
+
   runApp(
     MultiBlocProvider(
       providers: [
-        BlocProvider<LocalizationCubit>(
-          create: (context) => LocalizationCubit(),
+        BlocProvider<LocalizationCubit>(create: (_) => LocalizationCubit()),
+        BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
+        BlocProvider(
+          create: (context) => FavoritesCubit(getIt<FavoritesRepoImpl>()),
         ),
-        BlocProvider<ThemeCubit>(create: (context) => ThemeCubit()),
+        BlocProvider(create: (context) => CartCubit()),
       ],
-      child: MyApp(),
+      child: const MyApp(),
     ),
   );
 }
@@ -34,46 +53,32 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ThemeCubit, ThemeState>(
-      builder: (context, state) {
-        bool isLight = BlocProvider.of<ThemeCubit>(context).isLight;
-        return BlocBuilder<LocalizationCubit, LocalizationState>(
-          builder: (context, state) {
-            return MaterialApp.router(
-              routerConfig: router,
-              locale: state.locale,
-              debugShowCheckedModeBanner: false,
-              title: 'Flutter Demo',
+    // ⚡ جلب الحالات بأسلوب select الأسرع والأخف بدلاً من Rebuild كامل للـ MaterialApp
+    final isLight = context.select((ThemeCubit cubit) => cubit.isLight);
+    final locale = context.select(
+      (LocalizationCubit cubit) => cubit.state.locale,
+    );
 
-              // الثيم الليلي
-              darkTheme: AppTheme.darkTheme,
-              // الثيم النهاري
-              theme: AppTheme.lightTheme,
+    return MaterialApp.router(
+      routerConfig: router,
+      locale: locale,
+      debugShowCheckedModeBanner: false,
+      title: 'Al Atrash Store',
 
-              // للتحكم بالنمط (System / Light / Dark)
-              themeMode: isLight ? ThemeMode.light : ThemeMode.dark,
-              // 👉 أضف هذا الجزء هنا:
-              builder: (context, child) {
-                // تهيئة الأبعاد بناءً على حجم الشاشة
-                AppResponsive.init(context);
-                return child!; // إرجاع التطبيق كما هو بعد التهيئة
-              },
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: isLight ? ThemeMode.light : ThemeMode.dark,
 
-              // حزم الترجمة الخاصة بـ Flutter
-              localizationsDelegates: const [
-                AppLocalizations.delegate, // الملف المولد الخاص بك
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              supportedLocales: AppLocalizations.supportedLocales,
-            );
-          },
-        );
-      },
+      // 🛑 تم إزالة AppResponsive.init من هنا نهائياً لمنع التهنيج و Rebuilds المستمرة
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
     );
   }
 }

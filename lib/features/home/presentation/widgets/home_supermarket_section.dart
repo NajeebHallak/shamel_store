@@ -1,8 +1,9 @@
-import 'package:al_attrash/features/home/presentation/widgets/supermarket_category_item.dart';
-import 'package:flutter/material.dart';
-import 'package:al_attrash/core/utils/consts.dart';
 import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/utils/app_text_style.dart';
+import 'package:al_attrash/core/utils/consts.dart';
+import 'package:al_attrash/features/main/presentation/cubit/main_layout_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeSupermarketSection extends StatefulWidget {
   const HomeSupermarketSection({super.key});
@@ -25,53 +26,23 @@ class _HomeSupermarketSectionState extends State<HomeSupermarketSection> {
     {
       'title': 'ماكينة الاسبريسو',
       'image':
-          'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=200',
+          'assets/images/Banner_crema-scaled_4791571d-b6c3-45b1-9a85-a1e17a9dc6a3.webp',
     },
-    {
-      'title': 'الدخان',
-      'image':
-          'https://images.unsplash.com/photo-1528319725582-ddc096101511?w=200',
-    },
-    {
-      'title': 'الكوزمتك (العناية)',
-      'image':
-          'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=200',
-    },
+    {'title': 'الدخان', 'image': 'assets/images/images (1).jpg'},
+    {'title': 'الكوزمتك (العناية)', 'image': 'assets/images/images (1).jpg'},
     {
       'title': 'المنظفات',
-      'image':
-          'https://images.unsplash.com/photo-1584820927498-cafe4c1eb603?w=200',
+      'image': 'assets/images/3c3f8239-e1e2-42bc-802e-fc1790663166.webp',
     },
-    {
-      'title': 'الاكلات الوطني',
-      'image':
-          'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=200',
-    },
-    {
-      'title': 'المشروبات الباردة',
-      'image':
-          'https://images.unsplash.com/photo-1499028344343-cd173ffc68a9?w=200',
-    },
-    {
-      'title': 'الالبان والاجبان',
-      'image':
-          'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=200',
-    },
+    {'title': 'الاكلات الوطني', 'image': 'assets/images/images.jpg'},
+    {'title': 'المشروبات الباردة', 'image': 'assets/images/images.jpg'},
+    {'title': 'الالبان والاجبان', 'image': 'assets/images/Stop&Shop.jpg'},
     {
       'title': 'الاكلات الاجنبي',
-      'image':
-          'https://images.unsplash.com/photo-1582281273397-bbaf5617de8b?w=200',
+      'image': 'assets/images/SNUK-about-story-4.jpg', // صورة شوكولاتة/سنيكرز
     },
-    {
-      'title': 'اكياس البطاطا',
-      'image':
-          'https://images.unsplash.com/photo-1566478989037-e924e58b8599?w=200',
-    },
-    {
-      'title': 'الغذائية',
-      'image':
-          'https://images.unsplash.com/photo-1542838132-92c53300491e?w=200',
-    },
+    {'title': 'اكياس البطاطا', 'image': 'assets/images/SNUK-about-story-4.jpg'},
+    {'title': 'الغذائية', 'image': 'assets/images/gg-canned-goods.jpg'},
   ];
   void _onCategorySelected(int index) {
     setState(() {
@@ -92,6 +63,8 @@ class _HomeSupermarketSectionState extends State<HomeSupermarketSection> {
         curve: Curves.easeInOut,
       );
     }
+    // BlocProvider.of<MainLayoutCubit>(context).onChangePage(1);
+    BlocProvider.of<MainLayoutCubit>(context).emitChangePage(1);
   }
 
   @override
@@ -100,11 +73,11 @@ class _HomeSupermarketSectionState extends State<HomeSupermarketSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppGap.h30,
+        AppGap.h32,
         Padding(
           padding: Consts.kPadding,
           child: Text(
-            '    تسوق من هنا   ',
+            'اختر القسم للتسوق',
             style: AppTextStyle.textStyleTitleBold(context),
           ),
         ),
@@ -114,19 +87,18 @@ class _HomeSupermarketSectionState extends State<HomeSupermarketSection> {
           child: ListView.builder(
             controller: _scrollController,
             scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(
-              horizontal: AppPaddings.screenPadding.horizontal / 2,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 16.rW),
             itemCount: _categories.length,
             itemBuilder: (context, index) {
               final isSelected = _selectedIndex == index;
+              return null;
 
-              return SupermarketCategoryItem(
-                onTap: () => _onCategorySelected(index),
-                isSelected: isSelected,
-                colorScheme: colorScheme,
-                category: _categories[index],
-              );
+              // return SupermarketCategoryItem(
+              //   onTap: () => _onCategorySelected(index),
+              //   isSelected: isSelected,
+              //   colorScheme: colorScheme,
+              //   category: _categories[index],
+              // );
             },
           ),
         ),
