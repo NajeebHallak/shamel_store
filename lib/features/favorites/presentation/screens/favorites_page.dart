@@ -1,12 +1,13 @@
 import 'package:al_attrash/core/localization/l10n/app_localizations.dart';
-import 'package:al_attrash/core/utils/app_text_style.dart';
 import 'package:al_attrash/core/utils/toast_helper.dart';
 import 'package:al_attrash/core/wigets/custom_app_loadingIndicator.dart';
+import 'package:al_attrash/core/wigets/custom_empty_widget.dart';
+import 'package:al_attrash/core/wigets/custom_error_widget.dart';
 import 'package:al_attrash/features/favorites/presentation/cubit/favorites/favorites_cubit.dart';
 import 'package:al_attrash/features/favorites/presentation/cubit/favorites/favorites_state.dart';
-import 'package:al_attrash/features/favorites/presentation/widgets/favorite_productsIs_empty.dart';
 import 'package:al_attrash/features/favorites/presentation/widgets/favorites_app_bar.dart';
 import 'package:al_attrash/features/favorites/presentation/widgets/favorites_body.dart';
+import 'package:al_attrash/features/main/presentation/cubit/main_layout_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,8 +35,13 @@ class _FavoritesPageState extends State<FavoritesPage> {
       slivers: [
         const FavoritesAppBar(),
         BlocConsumer<FavoritesCubit, FavoritesState>(
+          listenWhen: (previous, current) {
+            // تشغيل الـ listener فقط عند التحول لحالة success/failure جديدة
+            return current is FavoriteActionSuccess ||
+                current is FavoritesFailure;
+          },
           listener: (context, state) {
-            // إظهار رسالة SnackBar عند إضافة أو حذف منتج بنجاح
+            // إظهار رسالة ToastHelper عند إضافة أو حذف منتج بنجاح
             if (state is FavoriteActionSuccess) {
               ToastHelper.showSuccess(
                 context,
@@ -58,25 +64,34 @@ class _FavoritesPageState extends State<FavoritesPage> {
             if (state is FavoritesLoading && favoriteProducts.isEmpty) {
               return const SliverFillRemaining(
                 hasScrollBody: false,
-                child: Center(child: CustomAppLoadingIndicator()),
+                child: CustomAppLoadingIndicator(),
               );
             }
 
             // 2. حالة الفشل ولم تجلب أي داتا من قبل
             if (state is FavoritesFailure && favoriteProducts.isEmpty) {
-              return SliverToBoxAdapter(
-                child: Center(
-                  child: Text(
-                    state.errMessage,
-                    style: AppTextStyle.textStyleTitleBold(context),
-                  ),
-                ),
+              return SliverFillRemaining(
+                hasScrollBody: false,
+                child: CustomErrorWidget(errorMessage: state.errMessage),
               );
             }
 
             // 3. حالة عدم وجود منتجات مفضلة (القائمة فارغة)
             if (favoriteProducts.isEmpty) {
-              return FavoriteProductsIsEmpty(colorScheme: colorScheme);
+              return SliverFillRemaining(
+                child: CustomEmptyWidget(
+                  icon: Icons.favorite_border_rounded,
+                  title: 'قائمة المفضلة فارغة 💔',
+                  subTitle:
+                      'لم تقم بإضافة أي منتجات إلى المفضلة بعد.\nاستكشف المنتجات وأضف ما يعجبك هنا!',
+                  iconText: 'استكشف المتجات الان',
+                  onPressed: () {
+                    BlocProvider.of<MainLayoutCubit>(context).emitChangePage(1);
+                  },
+                  iconInBotton: Icon(Icons.store),
+                ),
+              );
+              // return FavoriteProductsIsEmpty(colorScheme: colorScheme);
             }
 
             // 4. حالة وجود منتجات داخل المفضلة

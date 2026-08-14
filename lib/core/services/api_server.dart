@@ -9,10 +9,9 @@ class ApiServer {
     _dio.options.connectTimeout = const Duration(seconds: 15);
     _dio.options.receiveTimeout = const Duration(seconds: 15);
     _dio.options.followRedirects = false; // لمنع تحويل http إلى https المكسور
-    _dio.options.validateStatus = (status) => status != null && status < 500;
   }
 
-  Future<Map<String, dynamic>> post({
+  Future<dynamic> post({
     required endpoint,
     required Object theBody,
     required String token,
@@ -35,9 +34,9 @@ class ApiServer {
       data: theBody,
       options: options,
     );
-    // print("Status Code:          ${response.statusCode}");
+    print("Status Code:          ${response.statusCode}");
 
-    Map<String, dynamic> theData = response.data;
+    dynamic theData = response.data;
 
     return theData;
   }
@@ -51,7 +50,7 @@ class ApiServer {
         'Authorization': 'Bearer $token',
       },
     );
-
+    // print('the token is ............. $token');
     Response response = await _dio.get(endpoint, options: options);
 
     // 🟢 طباعة رقم الحالة عند نجاح الطلب
@@ -61,7 +60,7 @@ class ApiServer {
     return response.data;
   }
 
-  Future<Map<String, dynamic>> delete({
+  Future<dynamic> delete({
     required String endpoint,
     Object? theBody,
     required String token,
@@ -107,6 +106,7 @@ class ApiServer {
       data: body, // Dio يقوم بعمل jsonEncode تلقائياً للميلود من نوع Map
       options: options,
     );
+    print("Status Code:          ${response.statusCode}");
     dynamic theData = response.data;
     return theData;
   }

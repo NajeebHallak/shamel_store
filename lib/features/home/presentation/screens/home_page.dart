@@ -10,25 +10,23 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          // 1. الترويسة (الترحيب)
-          const HomeSliverAppBar(),
-          // 3. شريط البحث
-          const SliverToBoxAdapter(child: HomeSearchBar()),
-          SliverToBoxAdapter(child: AppGap.h16),
+    return CustomScrollView(
+      slivers: [
+        // 1. الترويسة (الترحيب)
+        const HomeSliverAppBar(),
+        // 3. شريط البحث
+        const SliverToBoxAdapter(child: HomeSearchBar()),
+        SliverToBoxAdapter(child: AppGap.h16),
 
-          // 6. العروض المميزة
-          const SliverToBoxAdapter(child: HomeSpecialOffersSection()),
+        // 6. العروض المميزة
+        const SliverToBoxAdapter(child: HomeSpecialOffersSection()),
 
-          // 7. أقسام السوبر ماركت (طريق مختصر للمتجر)
-          const SliverToBoxAdapter(child: HomeSupermarketSection()),
-          SliverToBoxAdapter(child: AppGap.h50),
+        // 7. أقسام السوبر ماركت (طريق مختصر للمتجر)
+        const SliverToBoxAdapter(child: HomeSupermarketSection()),
+        SliverToBoxAdapter(child: AppGap.h50),
 
-          SliverToBoxAdapter(child: AppGap.h50),
-        ],
-      ),
+        SliverToBoxAdapter(child: AppGap.h50),
+      ],
     );
   }
 }

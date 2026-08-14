@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:al_attrash/core/utils/app_text_style.dart';
-import 'package:al_attrash/core/utils/consts.dart';
 import 'package:al_attrash/core/constants/app_responsive_constants.dart';
+import 'package:al_attrash/core/utils/app_text_style.dart';
+import 'package:al_attrash/features/order/data/model/cart/cart_item_model.dart';
+import 'package:flutter/material.dart';
 
 class CartItemCard extends StatelessWidget {
-  final Map<String, dynamic> item;
+  final CartItemModel item;
   final VoidCallback onRemove;
   final VoidCallback onIncrement;
   final VoidCallback onDecrement;
@@ -25,13 +25,13 @@ class CartItemCard extends StatelessWidget {
       padding: EdgeInsets.all(12.rW),
       decoration: BoxDecoration(
         color: colorScheme.surface,
-        borderRadius: BorderRadius.circular(16.rW),
+        borderRadius: BorderRadius.circular(AppRadius.r16),
         border: Border.all(
           color: colorScheme.outlineVariant.withValues(alpha: 0.5),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: colorScheme.shadow.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -39,94 +39,137 @@ class CartItemCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // صورة المنتج
+          // صورة المنتج مع معالجة الأبعاد والأخطاء
           ClipRRect(
-            borderRadius: BorderRadius.circular(12.rW),
-            child: Image.asset(
-              item['image'],
-              width: 80.rW,
-              height: 80.rW,
+            borderRadius: BorderRadius.circular(AppRadius.r12),
+            child: Image.network(
+              item.imageUrl,
+              width: 75.rW,
+              height: 75.rW,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                width: 75.rW,
+                height: 75.rW,
+                color: colorScheme.surfaceContainerHighest,
+                child: Icon(
+                  Icons.image_not_supported_outlined,
+                  color: colorScheme.outline,
+                  size: 24.rSp,
+                ),
+              ),
             ),
           ),
-          AppGap.w16,
+          AppGap.w12,
 
           // تفاصيل المنتج والكمية
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
+                // الاسم وزر الإزالة
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: Text(
-                        item['name'],
+                        item.name,
                         style: AppTextStyle.textStyleTitleBold(
                           context,
-                        ).copyWith(fontSize: 16),
+                        ).copyWith(fontSize: 15.rSp),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
+                    AppGap.w8,
                     InkWell(
                       onTap: onRemove,
-                      child: Icon(
-                        Icons.close,
-                        size: 20,
-                        color: colorScheme.outline,
+                      borderRadius: BorderRadius.circular(AppRadius.r4),
+                      child: Padding(
+                        padding: EdgeInsets.all(2.rW),
+                        child: Icon(
+                          Icons.close,
+                          size: 18.rSp,
+                          color: colorScheme.outline,
+                        ),
                       ),
                     ),
                   ],
                 ),
                 AppGap.h4,
+
+                // الكاتيجوري
                 Text(
-                  item['category'],
-                  style: AppTextStyle.textStylelabel(
-                    context,
-                  ).copyWith(color: colorScheme.onSurfaceVariant, fontSize: 12),
+                  item.categoryName,
+                  style: AppTextStyle.textStylelabel(context).copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                    fontSize: 12.rSp,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 AppGap.h12,
+
+                // السعر وأزرار التحكم بالكمية
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // السعر
-                    Text(
-                      '${(item['price'] as double).toStringAsFixed(2)} \$',
-                      style: AppTextStyle.textStyleTitleBold(
-                        context,
-                      ).copyWith(color: colorScheme.primary, fontSize: 16),
+                    // السعر محمي بـ Flexible لتجنب الـ Overflow عند كبر الأرقام
+                    Flexible(
+                      child: Text(
+                        '${item.price.toStringAsFixed(2)} \$',
+                        style: AppTextStyle.textStyleTitleBold(context)
+                            .copyWith(
+                              color: colorScheme.primary,
+                              fontSize: 15.rSp,
+                            ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
+                    AppGap.w8,
 
                     // أزرار التحكم بالكمية المدمجة
                     Container(
-                      height: 32,
+                      height: 32.rH,
+                      padding: EdgeInsets.symmetric(horizontal: 4.rW),
                       decoration: BoxDecoration(
                         color: colorScheme.surfaceContainerHighest.withValues(
                           alpha: 0.5,
                         ),
-                        borderRadius: BorderRadius.circular(16.rW),
+                        borderRadius: BorderRadius.circular(AppRadius.r16),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
                             padding: EdgeInsets.zero,
-                            iconSize: 16,
+                            constraints: BoxConstraints(
+                              minWidth: 28.rW,
+                              minHeight: 28.rH,
+                            ),
+                            iconSize: 16.rSp,
                             icon: const Icon(Icons.remove),
                             color: colorScheme.onSurface,
                             onPressed: onDecrement,
                           ),
-                          Text(
-                            '${item['quantity']}',
-                            style: AppTextStyle.textStyleTitleBold(
-                              context,
-                            ).copyWith(fontSize: 14),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 4.rW),
+                            child: Text(
+                              '${item.quantity}',
+                              style: AppTextStyle.textStyleTitleBold(
+                                context,
+                              ).copyWith(fontSize: 14.rSp),
+                            ),
                           ),
                           IconButton(
                             padding: EdgeInsets.zero,
-                            iconSize: 16,
+                            constraints: BoxConstraints(
+                              minWidth: 28.rW,
+                              minHeight: 28.rH,
+                            ),
+                            iconSize: 16.rSp,
                             icon: const Icon(Icons.add),
                             color: colorScheme.onSurface,
                             onPressed: onIncrement,

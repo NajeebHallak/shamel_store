@@ -16,3 +16,16 @@ class FeathredProductFailure extends FeathredProductState {
   final String errorMessag;
   FeathredProductFailure(this.errorMessag);
 }
+
+// ================= States for All Products =================
+final class FetchAllProductsLoading extends FeathredProductState {}
+
+final class FetchAllProductsFailure extends FeathredProductState {
+  final String errorMessag;
+  FetchAllProductsFailure(this.errorMessag);
+}
+
+final class FetchAllProductsSuccess extends FeathredProductState {
+  final List<ProductModel> productModel;
+  FetchAllProductsSuccess(this.productModel);
+}

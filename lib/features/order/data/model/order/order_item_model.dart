@@ -1,35 +1,42 @@
-import 'package:al_attrash/features/store/data/model/prodyct_model/product_model.dart';
-
 class OrderItemModel {
-  final int? id;
-  final int? productId;
-  final ProductModel? product;
-  final double? unitPrice;
-  final int? quantity;
-  final double? discountValue;
-  final double? totalPrice;
+  final int id;
+  final int productId;
+  final String productName;
+  final String? productImage;
+  final double unitPrice;
+  final int quantity;
+  final double discountValue;
+  final double totalPrice;
 
   OrderItemModel({
-    this.id,
-    this.productId,
-    this.product,
-    this.unitPrice,
-    this.quantity,
-    this.discountValue,
-    this.totalPrice,
+    required this.id,
+    required this.productId,
+    required this.productName,
+    this.productImage,
+    required this.unitPrice,
+    required this.quantity,
+    required this.discountValue,
+    required this.totalPrice,
   });
 
   factory OrderItemModel.fromJson(Map<String, dynamic> json) {
+    // جلب كائن المنتج الداخلي لحماية التطبيق من الـ null
+    final productMap = json['product'] as Map<String, dynamic>?;
+
     return OrderItemModel(
-      id: json['id'],
-      productId: json['product_ID'] ?? json['product_Id'],
-      product: json['product'] != null
-          ? ProductModel.fromJson(json['product'])
+      id: json['id'] as int? ?? 0,
+      productId:
+          json['product_ID'] as int? ?? 0, // 👈 مطابقة للمسمى القادم product_ID
+      productName: productMap != null
+          ? (productMap['name'] as String? ?? '')
+          : '',
+      productImage: productMap != null
+          ? productMap['imageUrl'] as String?
           : null,
-      unitPrice: (json['unitPrice'] as num?)?.toDouble(),
-      quantity: json['quantity'],
-      discountValue: (json['discountValue'] as num?)?.toDouble(),
-      totalPrice: (json['totalPrice'] as num?)?.toDouble(),
+      unitPrice: (json['unitPrice'] as num?)?.toDouble() ?? 0.0,
+      quantity: json['quantity'] as int? ?? 0,
+      discountValue: (json['discountValue'] as num?)?.toDouble() ?? 0.0,
+      totalPrice: (json['totalPrice'] as num?)?.toDouble() ?? 0.0,
     );
   }
 }

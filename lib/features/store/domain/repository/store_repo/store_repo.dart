@@ -14,4 +14,9 @@ abstract class StoreRepo {
   });
   // جلب جميع المنتجات (لتنفيذ البحث المحلي أو عرض المنتجات الشاملة)
   Future<Either<Failure, List<ProductModel>>> fetchAllProducts();
+
+  /// جلب تفاصيل القسم والمنتجات التابعة له عن طريق categoryId
+  Future<Either<Failure, CategoryModel>> fetchCategoryDetails({
+    required num categoryId,
+  });
 }

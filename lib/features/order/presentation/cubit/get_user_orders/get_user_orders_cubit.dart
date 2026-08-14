@@ -12,10 +12,10 @@ class GetUserOrdersCubit extends Cubit<GetUserOrdersState> {
 
   GetUserOrdersCubit(this.ordersRepo) : super(GetUserOrdersInitialState());
 
-  Future<void> getUserOrders(int userId) async {
+  Future<void> getUserOrders() async {
     emit(GetUserOrdersLoadingState());
     Either<Failure, List<OrderModel>> result = await ordersRepo
-        .getOrdersByUserId(userId);
+        .getOrdersByUserId();
     result.fold(
       (failure) => emit(GetUserOrdersFailureState(failure.errorMassage)),
       (orders) => emit(GetUserOrdersSuccessState(orders)),

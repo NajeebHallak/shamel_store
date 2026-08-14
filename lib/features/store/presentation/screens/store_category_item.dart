@@ -10,18 +10,21 @@ class StoreCategoryItem extends StatelessWidget {
     required this.colorScheme,
     required this.categoryName,
     required this.onTap,
+    this.onDoubleTap,
   });
 
   final bool isSelected;
   final ColorScheme colorScheme;
   final String categoryName;
   final VoidCallback onTap;
+  final void Function()? onDoubleTap;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 6.rW, vertical: 4.rH),
       child: GestureDetector(
+        onDoubleTap: onDoubleTap,
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),

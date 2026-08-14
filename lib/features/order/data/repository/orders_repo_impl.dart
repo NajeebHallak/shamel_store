@@ -11,19 +11,43 @@ import 'package:dio/dio.dart';
 
 class OrdersRepoImpl implements OrdersRepo {
   final ApiServer apiServer;
-  final token = CacheHelper.getData(key: Consts.kTheToken) ?? '';
 
   OrdersRepoImpl(this.apiServer);
+  // ميثود مساعدة لجلب التوكن عند كل طلب
+  String get _token => CacheHelper.getData(key: Consts.kTheToken) ?? '';
+  int get _userId {
+    final rawData = CacheHelper.getData(key: Consts.kTheUserId);
+
+    if (rawData == null) return 0;
+
+    // 🟢 إذا كانت القيمة مخزنة كـ String قم بتحويلها إلى int
+    if (rawData is String) {
+      return int.tryParse(rawData) ?? 0;
+    }
+
+    // 🟢 إذا كانت مخزنة بالفعل كـ int
+    if (rawData is int) {
+      return rawData;
+    }
+
+    return 0;
+  }
+
   @override
   Future<Either<Failure, OrderModel>> addOrder(
     CreateOrderRequest request,
   ) async {
     try {
+      final finalRequest = request.copyWith(userId: _userId);
+      // print('user id is ....... $_userId');
+
       Map<String, dynamic> theData = await apiServer.post(
-        endpoint: "Orders",
-        theBody: request.toJson(),
-        token: token,
+        endpoint: 'Orders',
+        theBody: finalRequest.toJson(),
+        token: _token,
       );
+      // 🟢 طباعة الـ Response في الـ Console لمعرفة ما يرجعه السيرفر بالضبط
+
       OrderModel orderModel = OrderModel.fromJson(theData);
       return Right(orderModel);
     } on DioException catch (e) {
@@ -34,13 +58,11 @@ class OrdersRepoImpl implements OrdersRepo {
   }
 
   @override
-  Future<Either<Failure, List<OrderModel>>> getOrdersByUserId(
-    int userId,
-  ) async {
+  Future<Either<Failure, List<OrderModel>>> getOrdersByUserId() async {
     try {
       List<dynamic> response = await apiServer.get(
-        endpoint: 'Orders/ByUser/$userId',
-        token: token,
+        endpoint: 'Orders/ByUser/$_userId',
+        token: _token,
       );
       List<OrderModel> orders = response
           .map((e) => OrderModel.fromJson(e))
@@ -59,16 +81,33 @@ class OrdersRepoImpl implements OrdersRepo {
     UpdateOrderRequest request,
   ) async {
     try {
+      final finalRequest = request.copyWith(userId: _userId);
       await apiServer.put(
         endpoint: 'Orders/$orderId',
-        body: request.toJson(),
-        token: token,
+        body: finalRequest.toJson(),
+        token: _token,
       );
       return const Right(unit);
     } on DioException catch (error) {
       return left(ServerFailure.fromDioError(error));
     } catch (e) {
       return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> deleteOrder({required int orderId}) async {
+    try {
+      final response = await apiServer.delete(
+        endpoint: 'Orders/$orderId',
+        token: _token,
+      );
+
+      return const Right(unit);
+    } on DioException catch (e) {
+      return Left(ServerFailure.fromDioError(e));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
     }
   }
 }

@@ -10,5 +10,6 @@ abstract class OrdersRepo {
     int orderId,
     UpdateOrderRequest request,
   );
-  Future<Either<Failure, List<OrderModel>>> getOrdersByUserId(int userId);
+  Future<Either<Failure, List<OrderModel>>> getOrdersByUserId();
+  Future<Either<Failure, Unit>> deleteOrder({required int orderId});
 }

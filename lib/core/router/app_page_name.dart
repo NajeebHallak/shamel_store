@@ -9,4 +9,7 @@ class AppPageName {
   static String changePasswordPage = '/changePasswordPage';
   static String searchPage = '/search';
   static String productDetailsPage = '/productDetailsPage';
+  static String OrderDetailsPage = '/orderDetailsPage';
+  static String MyOrdersPage = '/myOrdersPage';
+  static String CategoryDetailsPage = '/categoryDetailsPage';
 }

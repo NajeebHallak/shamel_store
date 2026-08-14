@@ -7,6 +7,7 @@ import 'package:al_attrash/features/order/presentation/cubit/cart/cart_cubit.dar
 import 'package:al_attrash/features/store/data/model/prodyct_model/product_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ProductBottomActionRow extends StatelessWidget {
   final ProductModel product;
@@ -24,13 +25,6 @@ class ProductBottomActionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CartItemModel newItem = CartItemModel(
-      productId: product.productId,
-      name: product.name,
-      price: product.price,
-      imageUrl: product.imageUrl,
-      categoryName: product.category!.name!,
-    );
     final colorScheme = Theme.of(context).colorScheme;
 
     return Container(
@@ -124,6 +118,14 @@ class ProductBottomActionRow extends StatelessWidget {
                 elevation: 2,
               ),
               onPressed: () {
+                final CartItemModel newItem = CartItemModel(
+                  productId: product.productId,
+                  name: product.name,
+                  price: product.price,
+                  imageUrl: product.imageUrl,
+                  categoryName: product.category!.name!,
+                  quantity: quantity,
+                );
                 BlocProvider.of<CartCubit>(context).addToCart(newItem);
                 ToastHelper.showSuccess(
                   context,
@@ -131,6 +133,7 @@ class ProductBottomActionRow extends StatelessWidget {
                       'تمت إضافة $quantityقطع من ${product.name} إلى السلة \nتم اضافة طلبك الى سلتك\nيمكنك مراجعة سلتك',
                   l10n: AppLocalizations.of(context)!,
                 );
+                GoRouter.of(context).pop();
               },
               child: Text(
                 'أضف للسلة',

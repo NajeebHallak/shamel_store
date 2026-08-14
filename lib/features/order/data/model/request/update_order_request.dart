@@ -15,6 +15,25 @@ class UpdateOrderRequest {
     required this.orderItems,
   });
 
+  // 🟢 إضافة copyWith لتمكين تعديل الحقول (مثل userId) بسهولة
+  UpdateOrderRequest copyWith({
+    int? id,
+    int? userId,
+    int? orderStatus,
+    int? paymentMethod,
+    double? totalAmount,
+    List<UpdateOrderItemRequest>? orderItems,
+  }) {
+    return UpdateOrderRequest(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      orderStatus: orderStatus ?? this.orderStatus,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      totalAmount: totalAmount ?? this.totalAmount,
+      orderItems: orderItems ?? this.orderItems,
+    );
+  }
+
   Map<String, dynamic> toJson() => {
     "id": id,
     "userId": userId,
@@ -41,6 +60,25 @@ class UpdateOrderItemRequest {
     required this.unitPrice,
     required this.discountValue,
   });
+
+  // 🟢 إضافة copyWith الخاصة بعنصر الطلب
+  UpdateOrderItemRequest copyWith({
+    int? id,
+    int? orderId,
+    int? productId,
+    int? quantity,
+    double? unitPrice,
+    double? discountValue,
+  }) {
+    return UpdateOrderItemRequest(
+      id: id ?? this.id,
+      orderId: orderId ?? this.orderId,
+      productId: productId ?? this.productId,
+      quantity: quantity ?? this.quantity,
+      unitPrice: unitPrice ?? this.unitPrice,
+      discountValue: discountValue ?? this.discountValue,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     "id": id,

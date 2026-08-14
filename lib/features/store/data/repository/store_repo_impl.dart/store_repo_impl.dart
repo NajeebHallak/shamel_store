@@ -10,14 +10,15 @@ import 'package:dio/dio.dart';
 
 class StoreRepoImpl implements StoreRepo {
   ApiServer apiServer;
-  String token = CacheHelper.getData(key: Consts.kTheToken) ?? '';
+
   StoreRepoImpl(this.apiServer);
+  String get _token => CacheHelper.getData(key: Consts.kTheToken) ?? '';
   @override
   Future<Either<Failure, List<CategoryModel>>> fetchCategories() async {
     try {
       List<dynamic> theData = await apiServer.get(
         endpoint: 'Category',
-        token: token,
+        token: _token,
       );
 
       List<CategoryModel> categoryModel = [];
@@ -40,7 +41,7 @@ class StoreRepoImpl implements StoreRepo {
     try {
       List<dynamic> theData = await apiServer.get(
         endpoint: 'Products/ByCategory/$categoryId',
-        token: token,
+        token: _token,
       );
       List<ProductModel> produtModel = [];
       for (var element in theData) {
@@ -62,7 +63,7 @@ class StoreRepoImpl implements StoreRepo {
     try {
       dynamic data = await apiServer.get(
         endpoint: 'Products/$productId',
-        token: token,
+        token: _token,
       );
       ProductModel product = ProductModel.fromJson(data);
       return right(product);
@@ -76,7 +77,7 @@ class StoreRepoImpl implements StoreRepo {
   @override
   Future<Either<Failure, List<ProductModel>>> fetchAllProducts() async {
     try {
-      dynamic data = await apiServer.get(endpoint: 'Products', token: token);
+      dynamic data = await apiServer.get(endpoint: 'Products', token: _token);
       List<ProductModel> products = (data as List)
           .map((item) => ProductModel.fromJson(item))
           .toList();
@@ -84,6 +85,26 @@ class StoreRepoImpl implements StoreRepo {
     } on DioException catch (e) {
       return left(ServerFailure.fromDioError(e));
     } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, CategoryModel>> fetchCategoryDetails({
+    required num categoryId,
+  }) async {
+    try {
+      final data = await apiServer.get(
+        endpoint:
+            'Category/$categoryId', // Endpoint: http://ecommercewask.runasp.net/api/Category/{categoryId}
+        token: _token,
+      );
+      CategoryModel categoryModel = CategoryModel.fromJson(data);
+      return right(categoryModel);
+    } catch (e) {
+      if (e is DioException) {
+        return left(ServerFailure.fromDioError(e));
+      }
       return left(ServerFailure(e.toString()));
     }
   }

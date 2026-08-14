@@ -41,7 +41,8 @@ void main() async {
         BlocProvider<LocalizationCubit>(create: (_) => LocalizationCubit()),
         BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
         BlocProvider(
-          create: (context) => FavoritesCubit(getIt<FavoritesRepoImpl>()),
+          create: (context) =>
+              FavoritesCubit(getIt<FavoritesRepoImpl>())..fetchFavorites(),
         ),
         BlocProvider(create: (context) => CartCubit()),
       ],

@@ -10,9 +10,9 @@ import 'package:dio/dio.dart';
 
 class FavoritesRepoImpl implements FavoritesRepo {
   final ApiServer apiServer;
-  String token = CacheHelper.getData(key: Consts.kTheToken) ?? '';
-  FavoritesRepoImpl(this.apiServer);
 
+  FavoritesRepoImpl(this.apiServer);
+  String get _token => CacheHelper.getData(key: Consts.kTheToken) ?? '';
   @override
   Future<Either<Failure, FavoriteResponseModel>> addToFavorites({
     required int productId,
@@ -21,7 +21,7 @@ class FavoritesRepoImpl implements FavoritesRepo {
       Map<String, dynamic> data = await apiServer.post(
         endpoint: 'Favourites/Add',
         theBody: {'productId': productId},
-        token: token,
+        token: _token,
       );
 
       return right(FavoriteResponseModel.fromJson(data));
@@ -36,7 +36,7 @@ class FavoritesRepoImpl implements FavoritesRepo {
   @override
   Future<Either<Failure, List<FavoriteProductModel>>> getFavorites() async {
     try {
-      dynamic data = await apiServer.get(endpoint: 'Favourites', token: token);
+      dynamic data = await apiServer.get(endpoint: 'Favourites', token: _token);
 
       List<FavoriteProductModel> favorites = (data as List)
           .map((item) => FavoriteProductModel.fromJson(item))
@@ -44,6 +44,10 @@ class FavoritesRepoImpl implements FavoritesRepo {
 
       return right(favorites);
     } on DioException catch (e) {
+      // 💡 إذا أرجع السيرفر 404 لعدم وجود مفضلة، اعتبرها قائمة فارغة وليست Failure
+      if (e.response?.statusCode == 404) {
+        return right([]);
+      }
       return left(ServerFailure.fromDioError(e));
     } catch (e) {
       return left(ServerFailure(e.toString()));
@@ -58,7 +62,7 @@ class FavoritesRepoImpl implements FavoritesRepo {
       await apiServer.delete(
         endpoint: 'Favourites/Remove',
         theBody: {"productId": productId},
-        token: token,
+        token: _token,
       );
 
       return right(null);

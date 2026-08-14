@@ -18,7 +18,8 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   /// 🟢 جلب قائمة المفضلة
   Future<void> fetchFavorites() async {
     emit(FavoritesLoading());
-    var result = await favoritesRepo.getFavorites();
+    Either<Failure, List<FavoriteProductModel>> result = await favoritesRepo
+        .getFavorites();
 
     result.fold((failure) => emit(FavoritesFailure(failure.errorMassage)), (
       products,
@@ -62,6 +63,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
 
   Future<void> _removeFromFavorites({required int productId}) async {
     emit(FavoriteActionLoading(productId));
+
     Either<Failure, void> result = await favoritesRepo.removeFromFavorites(
       productId: productId,
     );
@@ -72,6 +74,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
         favoriteIds.remove(productId);
         favoriteProducts.removeWhere((item) => item.productId == productId);
 
+        // emit واحد فقط يغني عن إعادة إطلاق القائمة
         emit(
           FavoriteActionSuccess(
             message: 'تم الحذف من المفضلة بنجاح',
@@ -79,9 +82,6 @@ class FavoritesCubit extends Cubit<FavoritesState> {
             isAdded: false,
           ),
         );
-
-        // إعادة إطلاق قائمة المفضلة المحدثة
-        emit(FavoritesSuccess(favoriteProducts));
       },
     );
   }

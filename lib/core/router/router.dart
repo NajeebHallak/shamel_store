@@ -1,81 +1,25 @@
-// // GoRouter configuration
-// import 'package:al_attrash/core/router/app_page_name.dart';
-// import 'package:al_attrash/features/auth/presentation/screens/forget_password_page.dart';
-// import 'package:al_attrash/features/auth/presentation/screens/log_in_page.dart';
-// import 'package:al_attrash/features/auth/presentation/screens/sign_up_page.dart'
-//     show SignUpPage;
-// import 'package:al_attrash/features/auth/presentation/screens/verify_account_page.dart';
-// import 'package:al_attrash/features/auth/presentation/screens/verify_code_page.dart';
-// import 'package:al_attrash/features/main/presentation/screens/main_page.dart';
-// import 'package:al_attrash/features/setting/presentation/screens/account_page.dart';
-// import 'package:al_attrash/features/setting/presentation/screens/change_password_page.dart';
-// import 'package:al_attrash/features/store/presentation/screens/product_details_page.dart';
-// import 'package:al_attrash/features/store/presentation/screens/search_page.dart';
-// import 'package:go_router/go_router.dart';
-
-// final router = GoRouter(
-//   routes: [
-//     GoRoute(
-//       path: AppPageName.mainPage,
-//       builder: (context, state) => MainPage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.loInPage,
-//       builder: (context, state) => LogInPage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.signUpPage,
-//       builder: (context, state) => SignUpPage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.forgetPasswordPage,
-//       builder: (context, state) => ForgetPasswordPage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.verifyCodePage,
-//       builder: (context, state) => Verifycodepage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.verifyAccountPage,
-//       builder: (context, state) => VerifyAccountPage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.accountPage,
-//       builder: (context, state) => AccountPage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.changePasswordPage,
-//       builder: (context, state) => ChangePasswordPage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.searchPage,
-//       builder: (context, state) => SearchPage(),
-//     ),
-//     GoRoute(
-//       path: AppPageName.productDetailsPage,
-//       builder: (context, state) {
-//         final product = state.extra as Map<String, String>? ?? {};
-//         return ProductDetailsPage(product: product);
-//       },
-//     ),
-//   ],
-// );
 import 'package:al_attrash/core/router/app_page_name.dart';
 import 'package:al_attrash/core/services/cache_helper.dart';
 import 'package:al_attrash/core/utils/consts.dart';
 import 'package:al_attrash/core/utils/server_locator_get_it.dart';
 import 'package:al_attrash/features/auth/presentation/screens/forget_password_page.dart';
 import 'package:al_attrash/features/auth/presentation/screens/log_in_page.dart';
-import 'package:al_attrash/features/auth/presentation/screens/sign_up_page.dart'
-    show SignUpPage;
+import 'package:al_attrash/features/auth/presentation/screens/sign_up_page.dart';
 import 'package:al_attrash/features/auth/presentation/screens/verify_account_page.dart';
 import 'package:al_attrash/features/auth/presentation/screens/verify_code_page.dart';
 import 'package:al_attrash/features/main/presentation/screens/main_page.dart';
+import 'package:al_attrash/features/order/data/model/order/order_model.dart';
+import 'package:al_attrash/features/order/data/repository/orders_repo_impl.dart';
+import 'package:al_attrash/features/order/presentation/cubit/get_user_orders/get_user_orders_cubit.dart';
+import 'package:al_attrash/features/order/presentation/screens/my_orders_page.dart';
+import 'package:al_attrash/features/order/presentation/screens/order_details_page.dart';
 import 'package:al_attrash/features/setting/presentation/screens/account_page.dart';
 import 'package:al_attrash/features/setting/presentation/screens/change_password_page.dart';
 import 'package:al_attrash/features/store/data/repository/store_repo_impl.dart/store_repo_impl.dart';
+import 'package:al_attrash/features/store/presentation/cubit/categorydetails/categorydetails_cubit.dart';
 import 'package:al_attrash/features/store/presentation/cubit/productdetails/productdetails_cubit.dart';
 import 'package:al_attrash/features/store/presentation/cubit/searchproduct/searchproduct_cubit.dart';
+import 'package:al_attrash/features/store/presentation/screens/category_details_page.dart';
 import 'package:al_attrash/features/store/presentation/screens/product_details_page.dart';
 import 'package:al_attrash/features/store/presentation/screens/search_page.dart';
 import 'package:flutter/material.dart';
@@ -172,6 +116,37 @@ final router = GoRouter(
               ProductdetailsCubit(getIt<StoreRepoImpl>())
                 ..fetchProductDetails(productId: productId),
           child: ProductDetailsPage(),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppPageName.OrderDetailsPage,
+      builder: (context, state) {
+        // 🟢 استلام الكائن بصورة آمنة
+        final order = state.extra as OrderModel;
+
+        return OrderDetailsPage(order: order);
+      },
+    ),
+    GoRoute(
+      path: AppPageName.MyOrdersPage,
+      builder: (context, state) {
+        return BlocProvider(
+          create: (context) =>
+              GetUserOrdersCubit(getIt.get<OrdersRepoImpl>())..getUserOrders(),
+          child: MyOrdersPage(),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppPageName.CategoryDetailsPage,
+      builder: (context, state) {
+        int categoryId = state.extra as int;
+        return BlocProvider(
+          create: (context) =>
+              CategoryDetailsCubit(getIt.get<StoreRepoImpl>())
+                ..getCategoryDetails(categoryId: categoryId),
+          child: CategoryDetailsPage(),
         );
       },
     ),

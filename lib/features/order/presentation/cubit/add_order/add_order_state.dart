@@ -1,7 +1,9 @@
 part of 'add_order_cubit.dart';
 
 @immutable
-abstract class AddOrderState {}
+abstract class AddOrderState {
+  Object? get orderModel => null;
+}
 
 class AddOrderInitial extends AddOrderState {}
 

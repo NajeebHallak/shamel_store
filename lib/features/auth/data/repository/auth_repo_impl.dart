@@ -12,10 +12,10 @@ import '../../../../core/utils/consts.dart';
 
 class AuthRepoImpl implements AuthRepo {
   final ApiServer apiServer;
-  String token = CacheHelper.getData(key: Consts.kTheToken) ?? '';
 
   AuthRepoImpl(this.apiServer);
-
+  // ميثود مساعدة لجلب التوكن عند كل طلب
+  String get _token => CacheHelper.getData(key: Consts.kTheToken) ?? '';
   @override
   Future<Either<Failure, LoginModel>> Login({
     required String name,
@@ -30,7 +30,7 @@ class AuthRepoImpl implements AuthRepo {
           "password": password,
           "userNameOrEmail": fulName,
         },
-        token: token,
+        token: _token,
       );
       LoginModel loginModel = LoginModel.fromJson(theData);
       await CacheHelper.saveData(
@@ -81,7 +81,7 @@ class AuthRepoImpl implements AuthRepo {
       Map<String, dynamic> theData = await apiServer.post(
         endpoint: 'Auth/Register',
         theBody: signUpModel.toJson(),
-        token: token,
+        token: _token,
       );
 
       String theResult = theData['message'];
