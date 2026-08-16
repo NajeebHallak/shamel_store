@@ -7,6 +7,8 @@ import 'package:al_attrash/features/auth/presentation/screens/log_in_page.dart';
 import 'package:al_attrash/features/auth/presentation/screens/sign_up_page.dart';
 import 'package:al_attrash/features/auth/presentation/screens/verify_account_page.dart';
 import 'package:al_attrash/features/auth/presentation/screens/verify_code_page.dart';
+import 'package:al_attrash/features/home/data/model/discount_model.dart';
+import 'package:al_attrash/features/home/presentation/screens/save_discount_page.dart';
 import 'package:al_attrash/features/main/presentation/screens/main_page.dart';
 import 'package:al_attrash/features/order/data/model/order/order_model.dart';
 import 'package:al_attrash/features/order/data/repository/orders_repo_impl.dart';
@@ -148,6 +150,14 @@ final router = GoRouter(
                 ..getCategoryDetails(categoryId: categoryId),
           child: CategoryDetailsPage(),
         );
+      },
+    ),
+    GoRoute(
+      path: AppPageName.SaveDiscountPage,
+      builder: (context, state) {
+        // 👈 إظهار علامة الاستفهام لتسمح بالـ null في حالة الإضافة
+        final discountModel = state.extra as DiscountModel?;
+        return SaveDiscountPage(discountModel: discountModel);
       },
     ),
   ],

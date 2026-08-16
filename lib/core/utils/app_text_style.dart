@@ -54,4 +54,6 @@ class AppTextStyle {
     fontSize: 16.rSp,
     color: Colors.white.withValues(alpha: 0.8),
   );
+
+  static textStyleSubTitle(BuildContext context) {}
 }

@@ -19,7 +19,7 @@ class LoginBody extends StatelessWidget {
       children: [
         // 🌟 1. Background Image
         Positioned.fill(
-          child: Image.asset('assets/images/images (1).jpg', fit: BoxFit.cover),
+          child: Image.asset('assets/images/images.jpg', fit: BoxFit.cover),
         ),
 
         // 🌟 2. Lottie Animated Particles (Stateless!)

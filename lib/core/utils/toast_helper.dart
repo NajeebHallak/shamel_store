@@ -37,7 +37,7 @@ class ToastHelper {
       ),
       description: Text(message, style: AppTextStyle.textStyleTitle(context)),
       animationType: AnimationType.fromTop,
-      toastDuration: const Duration(seconds: 3),
+      toastDuration: const Duration(seconds: 20),
     ).show(context);
   }
 }

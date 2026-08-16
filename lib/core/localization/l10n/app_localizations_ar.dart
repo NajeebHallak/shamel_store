@@ -48,7 +48,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orders => 'الطلبات';
 
   @override
-  String get stores => 'المتاجر';
+  String get stores => 'المتجر';
 
   @override
   String get settings => 'الإعدادات';

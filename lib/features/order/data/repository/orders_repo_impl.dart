@@ -98,10 +98,7 @@ class OrdersRepoImpl implements OrdersRepo {
   @override
   Future<Either<Failure, Unit>> deleteOrder({required int orderId}) async {
     try {
-      final response = await apiServer.delete(
-        endpoint: 'Orders/$orderId',
-        token: _token,
-      );
+      await apiServer.delete(endpoint: 'Orders/$orderId', token: _token);
 
       return const Right(unit);
     } on DioException catch (e) {

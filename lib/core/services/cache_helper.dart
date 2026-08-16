@@ -1,6 +1,11 @@
+import 'package:al_attrash/core/utils/consts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CacheHelper {
+  // ... كود CacheHelper الحالي الخاص بك
+
+  // 👈 أضف هذا السطر هنا
+  static bool get isAdmin => getData(key: Consts.kIsAdmin) ?? false;
   static late SharedPreferences _sharedPreferences;
 
   // 1️⃣ تهيئة المكتبة عند بداية تشغيل التطبيق (مرة واحدة فقط)

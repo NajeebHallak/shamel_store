@@ -25,15 +25,15 @@ class ApiServer {
         'Authorization': 'Bearer $token',
       },
     );
-    // print(
-    //   'the token is............................................................... $token',
-    // );
 
     Response response = await _dio.post(
       endpoint,
       data: theBody,
       options: options,
     );
+    // print(
+    //   'the token is............................................................... $token',
+    // );
     print("Status Code:          ${response.statusCode}");
 
     dynamic theData = response.data;

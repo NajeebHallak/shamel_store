@@ -16,7 +16,7 @@ class SignUpBody extends StatelessWidget {
           // 🌟 1. Background Image
           Positioned.fill(
             child: Image.asset(
-              'assets/images/images (1).jpg', // نفس صورة الدخول لتوحيد التجربة
+              'assets/images/images.jpg', // نفس صورة الدخول لتوحيد التجربة
               fit: BoxFit.cover,
             ),
           ),

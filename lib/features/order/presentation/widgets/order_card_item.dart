@@ -1,6 +1,7 @@
 import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/router/app_page_name.dart';
 import 'package:al_attrash/core/utils/app_text_style.dart';
+import 'package:al_attrash/core/utils/confirm_delete_dialog.dart';
 import 'package:al_attrash/features/order/data/model/order/order_model.dart';
 import 'package:al_attrash/features/order/presentation/cubit/deleteorder/deleteorder_cubit.dart';
 import 'package:flutter/material.dart';
@@ -52,9 +53,10 @@ class OrderCardItem extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: () {
-              GoRouter.of(
-                context,
-              ).push(AppPageName.OrderDetailsPage, extra: orderModel);
+              GoRouter.of(context).pushReplacement(
+                AppPageName.OrderDetailsPage,
+                extra: orderModel,
+              );
             },
             child: Stack(
               children: [
@@ -182,77 +184,6 @@ class _OrderCardHeader extends StatelessWidget {
     required this.status,
   });
 
-  /// 🗑️ دالة إظهار نافذة تأكيد الحذف
-  void _showDeleteDialog(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    showDialog(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.r16.rW),
-          ),
-          title: Row(
-            children: [
-              Icon(
-                Icons.warning_amber_rounded,
-                color: colorScheme.error,
-                size: 24.rW,
-              ),
-              AppGap.w8,
-              Text(
-                'تأكيد الحذف',
-                style: AppTextStyle.textStyleTitleBold(
-                  context,
-                ).copyWith(fontSize: 16.rSp),
-              ),
-            ],
-          ),
-          content: Text(
-            'هل أنت تأكد من رغبتك في حذف هذا الطلب؟ لا يمكنك التراجع عن هذه الخطوة.',
-            style: AppTextStyle.textStylelabel(
-              context,
-            ).copyWith(fontSize: 13.rSp, color: colorScheme.onSurfaceVariant),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => GoRouter.of(dialogContext).pop(),
-              child: Text(
-                'إلغاء',
-                style: TextStyle(
-                  color: colorScheme.onSurfaceVariant,
-                  fontSize: 12.rSp,
-                ),
-              ),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: colorScheme.error,
-                foregroundColor: colorScheme.onError,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.r8.rW),
-                ),
-              ),
-              onPressed: () {
-                GoRouter.of(dialogContext).pop();
-                // 🚀 استدعاء الكيوبت لحذف الطلب
-                BlocProvider.of<DeleteOrderCubit>(
-                  context,
-                ).deleteOrder(orderId: orderId);
-                GoRouter.of(dialogContext).pop();
-              },
-              child: Text(
-                'حذف',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.rSp),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -332,7 +263,20 @@ class _OrderCardHeader extends StatelessWidget {
 
             // 🗑️ زر حذف الطلب مع أيقونة ونص
             InkWell(
-              onTap: () => _showDeleteDialog(context),
+              onTap: () {
+                ConfirmDeleteDialog.show(
+                  context,
+                  content:
+                      'هل أنت تأكد من رغبتك في حذف هذا الطلب؟ لا يمكنك التراجع عن هذه الخطوة.',
+                  onConfirm: () {
+                    // 🚀 استدعاء الكيوبت لحذف الطلب
+                    BlocProvider.of<DeleteOrderCubit>(
+                      context,
+                    ).deleteOrder(orderId: orderId);
+                    GoRouter.of(context).pop();
+                  },
+                );
+              },
               borderRadius: BorderRadius.circular(AppRadius.r8.rW),
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 8.rW, vertical: 4.rH),

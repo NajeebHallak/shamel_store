@@ -7,6 +7,8 @@ import 'package:al_attrash/core/theme/app_theme.dart';
 import 'package:al_attrash/core/utils/server_locator_get_it.dart';
 import 'package:al_attrash/features/favorites/data/repository/favorites_repoImpl.dart';
 import 'package:al_attrash/features/favorites/presentation/cubit/favorites/favorites_cubit.dart';
+import 'package:al_attrash/features/home/data/repository/home_repo_impl.dart';
+import 'package:al_attrash/features/home/presentation/cubit/managediscounts/managediscounts_cubit.dart';
 import 'package:al_attrash/features/order/presentation/cubit/cart/cart_cubit.dart';
 import 'package:al_attrash/features/setting/presentation/cubit/theme_cubit/theme_cubit.dart';
 import 'package:flutter/material.dart';
@@ -45,6 +47,9 @@ void main() async {
               FavoritesCubit(getIt<FavoritesRepoImpl>())..fetchFavorites(),
         ),
         BlocProvider(create: (context) => CartCubit()),
+        BlocProvider(
+          create: (context) => ManageDiscountsCubit(getIt<HomeRepoImpl>()),
+        ),
       ],
       child: const MyApp(),
     ),

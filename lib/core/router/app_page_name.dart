@@ -12,4 +12,5 @@ class AppPageName {
   static String OrderDetailsPage = '/orderDetailsPage';
   static String MyOrdersPage = '/myOrdersPage';
   static String CategoryDetailsPage = '/categoryDetailsPage';
+  static String SaveDiscountPage = '/saveDiscountPage';
 }

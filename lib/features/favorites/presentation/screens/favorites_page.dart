@@ -28,8 +28,6 @@ class _FavoritesPageState extends State<FavoritesPage> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [

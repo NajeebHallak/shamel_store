@@ -179,7 +179,7 @@ abstract class AppLocalizations {
   /// No description provided for @stores.
   ///
   /// In ar, this message translates to:
-  /// **'المتاجر'**
+  /// **'المتجر'**
   String get stores;
 
   /// No description provided for @settings.
