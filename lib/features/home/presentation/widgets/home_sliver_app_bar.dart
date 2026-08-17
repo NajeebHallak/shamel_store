@@ -1,44 +1,9 @@
-// import 'package:al_attrash/core/services/cache_helper.dart';
-// import 'package:al_attrash/core/utils/app_text_style.dart';
-// import 'package:al_attrash/core/utils/consts.dart';
-// import 'package:flutter/material.dart';
-
-// class HomeSliverAppBar extends StatelessWidget {
-//   const HomeSliverAppBar({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     final colorScheme = Theme.of(context).colorScheme;
-//     return SliverAppBar(
-//       floating: true,
-//       pinned: true,
-//       elevation: 0,
-//       backgroundColor: colorScheme.surface,
-//       centerTitle: true,
-//       automaticallyImplyLeading: false,
-//       title: Text(
-//         'أهلاً وسهلاً يا ${CacheHelper.getData(key: Consts.kNameKye)}', // يمكن استبدال "أحمد" لاحقاً باسم المستخدم الفعلي
-//         style: AppTextStyle.textStyleTitleBold(
-//           context,
-//         ).copyWith(color: colorScheme.primary),
-//       ),
-//       actions: [
-//         IconButton(
-//           icon: Icon(
-//             Icons.storefront_outlined,
-//             size: Consts.kSizedIconTitle,
-//             color: colorScheme.primary, // أخذ اللون من الثيم الأساسي
-//           ),
-//           onPressed: () {},
-//         ),
-//       ],
-//     );
-//   }
-// }
-import 'package:al_attrash/core/services/cache_helper.dart';
+import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/utils/app_text_style.dart';
-import 'package:al_attrash/core/utils/consts.dart';
+import 'package:al_attrash/core/utils/user_helper.dart';
+import 'package:al_attrash/features/main/presentation/cubit/main_layout_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeSliverAppBar extends StatelessWidget {
   const HomeSliverAppBar({super.key});
@@ -49,7 +14,7 @@ class HomeSliverAppBar extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     // جلب اسم المستخدم بآمان
-    final String rawName = CacheHelper.getData(key: Consts.kNameKye) ?? '';
+    final String rawName = UserHelper.userFirstName;
     final String userName = rawName.trim().isNotEmpty
         ? rawName.trim().split(' ').first
         : 'زائرنا العزيز';
@@ -152,15 +117,23 @@ class HomeSliverAppBar extends StatelessWidget {
 
                   // 3️⃣ أيقونة متجر جمالية أنيقة وثابتة
                   Container(
+                    height: 60.rH,
                     padding: const EdgeInsets.all(10.0),
                     decoration: BoxDecoration(
                       color: colorScheme.primary.withValues(alpha: 0.08),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      Icons.storefront_rounded,
-                      color: colorScheme.primary,
-                      size: 22.0,
+                    child: IconButton(
+                      onPressed: () {
+                        BlocProvider.of<MainLayoutCubit>(
+                          context,
+                        ).emitChangePage(1);
+                      },
+                      icon: Icon(
+                        Icons.storefront_rounded,
+                        color: colorScheme.primary,
+                        size: 22.0,
+                      ),
                     ),
                   ),
                 ],

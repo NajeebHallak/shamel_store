@@ -9,6 +9,7 @@ part 'login_state.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this.authRepo) : super(LoginInitial());
+
   AuthRepo authRepo;
   Future<void> getLogin(String name, String password, String fulName) async {
     emit(LoginLoading());

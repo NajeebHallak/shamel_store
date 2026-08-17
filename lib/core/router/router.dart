@@ -17,10 +17,16 @@ import 'package:al_attrash/features/order/presentation/screens/my_orders_page.da
 import 'package:al_attrash/features/order/presentation/screens/order_details_page.dart';
 import 'package:al_attrash/features/setting/presentation/screens/account_page.dart';
 import 'package:al_attrash/features/setting/presentation/screens/change_password_page.dart';
+import 'package:al_attrash/features/store/data/model/category_model/category_model.dart';
+import 'package:al_attrash/features/store/data/model/prodyct_model/product_model.dart';
 import 'package:al_attrash/features/store/data/repository/store_repo_impl.dart/store_repo_impl.dart';
 import 'package:al_attrash/features/store/presentation/cubit/categorydetails/categorydetails_cubit.dart';
+import 'package:al_attrash/features/store/presentation/cubit/manage_category/manage_category_cubit.dart';
+import 'package:al_attrash/features/store/presentation/cubit/manage_product/manage_product_cubit.dart';
 import 'package:al_attrash/features/store/presentation/cubit/productdetails/productdetails_cubit.dart';
 import 'package:al_attrash/features/store/presentation/cubit/searchproduct/searchproduct_cubit.dart';
+import 'package:al_attrash/features/store/presentation/screens/add_edit_category_page.dart';
+import 'package:al_attrash/features/store/presentation/screens/add_edit_product_page.dart';
 import 'package:al_attrash/features/store/presentation/screens/category_details_page.dart';
 import 'package:al_attrash/features/store/presentation/screens/product_details_page.dart';
 import 'package:al_attrash/features/store/presentation/screens/search_page.dart';
@@ -158,6 +164,26 @@ final router = GoRouter(
         // 👈 إظهار علامة الاستفهام لتسمح بالـ null في حالة الإضافة
         final discountModel = state.extra as DiscountModel?;
         return SaveDiscountPage(discountModel: discountModel);
+      },
+    ),
+    GoRoute(
+      path: AppPageName.AddEditCategoryPage,
+      builder: (context, state) {
+        final category = state.extra as CategoryModel?;
+        return BlocProvider(
+          create: (context) => ManageCategoryCubit(getIt.get<StoreRepoImpl>()),
+          child: AddEditCategoryPage(categoryModel: category),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppPageName.addEditProductPath,
+      builder: (context, state) {
+        final product = state.extra as ProductModel?;
+        return BlocProvider(
+          create: (context) => ManageProductCubit(getIt.get<StoreRepoImpl>()),
+          child: AddEditProductPage(productModel: product),
+        );
       },
     ),
   ],

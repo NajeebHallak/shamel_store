@@ -11,6 +11,9 @@ import 'package:al_attrash/features/home/data/repository/home_repo_impl.dart';
 import 'package:al_attrash/features/home/presentation/cubit/managediscounts/managediscounts_cubit.dart';
 import 'package:al_attrash/features/order/presentation/cubit/cart/cart_cubit.dart';
 import 'package:al_attrash/features/setting/presentation/cubit/theme_cubit/theme_cubit.dart';
+import 'package:al_attrash/features/store/data/repository/store_repo_impl.dart/store_repo_impl.dart';
+import 'package:al_attrash/features/store/presentation/cubit/category_cuibit/featured_category_cubit.dart';
+import 'package:al_attrash/features/store/presentation/cubit/feathred_product/feathred_product_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -42,6 +45,15 @@ void main() async {
       providers: [
         BlocProvider<LocalizationCubit>(create: (_) => LocalizationCubit()),
         BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
+        BlocProvider(
+          create: (context) =>
+              FeaturedCategoryCuibit(getIt.get<StoreRepoImpl>())..getCategory(),
+        ),
+        BlocProvider(
+          create: (context) =>
+              FeathredProductCubit(getIt.get<StoreRepoImpl>())
+                ..getAllProducts(),
+        ),
         BlocProvider(
           create: (context) =>
               FavoritesCubit(getIt<FavoritesRepoImpl>())..fetchFavorites(),

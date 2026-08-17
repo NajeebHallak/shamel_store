@@ -56,4 +56,6 @@ class AppTextStyle {
   );
 
   static textStyleSubTitle(BuildContext context) {}
+
+  static textStyleTitleMedium(BuildContext context) {}
 }

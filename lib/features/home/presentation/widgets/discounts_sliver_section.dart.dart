@@ -1,3 +1,5 @@
+import 'package:al_attrash/core/localization/l10n/app_localizations.dart';
+import 'package:al_attrash/core/utils/toast_helper.dart';
 import 'package:al_attrash/features/home/presentation/cubit/discounts/discounts_cubit.dart';
 import 'package:al_attrash/features/home/presentation/widgets/discounts_shimmer_loading.dart';
 import 'package:al_attrash/features/home/presentation/widgets/discounts_success-content.dart';
@@ -34,12 +36,10 @@ class DiscountsSliverSection extends StatelessWidget {
     DiscountsState state,
   ) {
     if (state is DiscountsFailure) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(state.errorMessage),
-          backgroundColor: Theme.of(context).colorScheme.error,
-          behavior: SnackBarBehavior.floating,
-        ),
+      ToastHelper.showError(
+        context,
+        message: state.errorMessage,
+        l10n: AppLocalizations.of(context)!,
       );
     }
   }

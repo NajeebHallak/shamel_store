@@ -30,4 +30,17 @@ class ProductdetailsCubit extends Cubit<ProductdetailsState> {
       },
     );
   }
+
+  Future<void> deleteProduct(int productId) async {
+    if (!isClosed) emit(ProductDetailsLoading());
+
+    Either<Failure, Unit> result = await storeRepo.deleteProduct(productId);
+
+    if (isClosed) return;
+
+    result.fold(
+      (failure) => emit(ProductDetailsFailure(failure.errorMassage)),
+      (_) => emit(DeleteProductSuccess()),
+    );
+  }
 }

@@ -16,3 +16,5 @@ class ProductDetailsFailure extends ProductdetailsState {
   final String errMessage;
   ProductDetailsFailure(this.errMessage);
 }
+
+class DeleteProductSuccess extends ProductdetailsState {}

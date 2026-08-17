@@ -23,7 +23,9 @@ class FeaturedCategoryCuibit extends Cubit<FeaturedCategoryState> {
       },
       (categoryModel) {
         category = categoryModel;
-        if (!isClosed) emit(CategoryCuibitSuccess(category));
+        if (!isClosed)
+          // 👈 إذا كانت البيانات قد جُلبت بنجاح مسبقاً، اخرج من الدالة ولا تكرر الطلب
+          emit(CategoryCuibitSuccess(category));
       },
     );
   }

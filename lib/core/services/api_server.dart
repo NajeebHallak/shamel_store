@@ -13,7 +13,7 @@ class ApiServer {
 
   Future<dynamic> post({
     required endpoint,
-    required Object theBody,
+    required Object body,
     required String token,
   }) async {
     // print("$_baseUrl$endpoind");
@@ -26,11 +26,7 @@ class ApiServer {
       },
     );
 
-    Response response = await _dio.post(
-      endpoint,
-      data: theBody,
-      options: options,
-    );
+    Response response = await _dio.post(endpoint, data: body, options: options);
     // print(
     //   'the token is............................................................... $token',
     // );
@@ -109,5 +105,17 @@ class ApiServer {
     print("Status Code:          ${response.statusCode}");
     dynamic theData = response.data;
     return theData;
+  }
+
+  Future<dynamic> postMultipart({
+    required String endpoint,
+    required FormData formData,
+    required String token,
+  }) async {
+    _dio.options.headers = {'Authorization': 'Bearer $token'};
+
+    Response response = await _dio.post(endpoint, data: formData);
+    print('resont statuse is :  ${response.statusCode}');
+    return response.data;
   }
 }

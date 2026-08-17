@@ -20,7 +20,7 @@ class FavoritesRepoImpl implements FavoritesRepo {
     try {
       Map<String, dynamic> data = await apiServer.post(
         endpoint: 'Favourites/Add',
-        theBody: {'productId': productId},
+        body: {'productId': productId},
         token: _token,
       );
 

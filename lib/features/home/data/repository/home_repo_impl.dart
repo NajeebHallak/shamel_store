@@ -57,7 +57,7 @@ class HomeRepoImpl implements HomeRepo {
     try {
       final theData = await apiServer.post(
         endpoint: 'Discounts',
-        theBody: discount.toJson(),
+        body: discount.toJson(),
         token: _token,
       );
       DiscountModel discountModel = DiscountModel.fromJson(theData);

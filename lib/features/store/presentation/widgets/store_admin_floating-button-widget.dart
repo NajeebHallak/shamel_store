@@ -1,6 +1,8 @@
 import 'package:al_attrash/core/constants/app_responsive_constants.dart';
+import 'package:al_attrash/core/router/app_page_name.dart';
 import 'package:al_attrash/features/store/presentation/widgets/bottom_sheet_option_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class StoreAdminFloatingButtonWidget extends StatelessWidget {
   const StoreAdminFloatingButtonWidget({super.key});
@@ -82,30 +84,29 @@ class StoreAdminFloatingButtonWidget extends StatelessWidget {
 
               // 3️⃣ كروت الخيارات الخاصة بإدارة المتجر
               BottomSheetOptionTile(
-                icon: Icons.add_shopping_cart_rounded,
-                iconColor: colorScheme.primary,
-                title: 'إضافة منتج جديد',
-                subtitle: 'إضافة منتج جديد مع الصور والتفاصيل إلى المتجر',
-                onTap: () {
-                  Navigator.pop(context);
-                  // 🚀 الانتقال لشاشة إضافة منتج
-                  // context.pushNamed(AppPageName.SaveProductPage);
-                },
-              ),
-              12.0.hGap,
-
-              BottomSheetOptionTile(
                 icon: Icons.grid_view_rounded,
                 iconColor: colorScheme.tertiary,
                 title: 'إضافة قسم جديد',
                 subtitle: 'إضافة تصنيف جديد لتنظيم المنتجات',
                 onTap: () {
                   Navigator.pop(context);
-                  // 🚀 الانتقال لشاشة إضافة قسم
-                  // context.pushNamed(AppPageName.SaveCategoryPage);
+                  GoRouter.of(context).push(AppPageName.AddEditCategoryPage);
                 },
               ),
               16.0.hGap,
+
+              ///
+              BottomSheetOptionTile(
+                icon: Icons.add_shopping_cart_rounded,
+                iconColor: colorScheme.primary,
+                title: 'إضافة منتج جديد',
+                subtitle: 'إضافة منتج جديد مع الصور والتفاصيل إلى المتجر',
+                onTap: () {
+                  Navigator.pop(context);
+                  GoRouter.of(context).push(AppPageName.addEditProductPath);
+                },
+              ),
+              12.0.hGap,
             ],
           ),
         );

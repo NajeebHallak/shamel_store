@@ -13,4 +13,6 @@ class AppPageName {
   static String MyOrdersPage = '/myOrdersPage';
   static String CategoryDetailsPage = '/categoryDetailsPage';
   static String SaveDiscountPage = '/saveDiscountPage';
+  static String AddEditCategoryPage = '/addEditCategoryPage';
+  static const String addEditProductPath = '/add-edit-product';
 }

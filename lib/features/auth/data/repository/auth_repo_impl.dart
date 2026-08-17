@@ -25,7 +25,7 @@ class AuthRepoImpl implements AuthRepo {
     try {
       Map<String, dynamic> theData = await apiServer.post(
         endpoint: 'Auth/Login',
-        theBody: {
+        body: {
           "userName": name,
           "password": password,
           "userNameOrEmail": fulName,
@@ -80,7 +80,7 @@ class AuthRepoImpl implements AuthRepo {
       // print(signUpModel.toJson());
       Map<String, dynamic> theData = await apiServer.post(
         endpoint: 'Auth/Register',
-        theBody: signUpModel.toJson(),
+        body: signUpModel.toJson(),
         token: _token,
       );
 

@@ -16,3 +16,5 @@ final class CategoryDetailsSuccess extends CategoryDetailsState {
   final CategoryModel categoryModel;
   CategoryDetailsSuccess(this.categoryModel);
 }
+
+class DeleteDetailsCategorySuccess extends CategoryDetailsState {}

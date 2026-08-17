@@ -2,7 +2,7 @@ import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/router/app_page_name.dart';
 import 'package:al_attrash/features/store/data/model/category_model/category_model.dart';
 import 'package:al_attrash/features/store/presentation/cubit/feathred_product/feathred_product_cubit.dart';
-import 'package:al_attrash/features/store/presentation/screens/store_category_item.dart';
+import 'package:al_attrash/features/store/presentation/widgets/store_category_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -24,7 +24,7 @@ class _StoreCategoriesSectionState extends State<StoreCategoriesSection> {
     super.initState();
     // ✅ طلب جميع المنتجات افتراضياً عند تحميل الصفحة
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      BlocProvider.of<FeathredProductCubit>(context).getAllProducts();
+      // BlocProvider.of<FeathredProductCubit>(context).getAllProducts();
     });
   }
 

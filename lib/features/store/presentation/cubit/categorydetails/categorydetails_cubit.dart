@@ -34,4 +34,18 @@ class CategoryDetailsCubit extends Cubit<CategoryDetailsState> {
       },
     );
   }
+
+  // داخل CategoryDetailsCubit
+  Future<void> deleteCategory(num categoryId) async {
+    emit(CategoryDetailsLoading());
+    final result = await storeRepo.deleteCategory(categoryId: categoryId);
+    result.fold(
+      (failure) {
+        if (!isClosed) emit(CategoryDetailsFailure(failure.errorMassage));
+      },
+      (_) {
+        if (!isClosed) emit(DeleteDetailsCategorySuccess());
+      }, // حالة جديدة تعود بها للشاشة الرئيسية
+    );
+  }
 }

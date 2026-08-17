@@ -13,6 +13,8 @@ class HomeBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
+      fit: StackFit
+          .expand, // 👈 هذه الخاصية تجعل الـ Stack يستغل كامل ارتفاع الشاشة
       children: [
         // 1️⃣ المحتوى الرئيسي للصفحة
         CustomScrollView(
