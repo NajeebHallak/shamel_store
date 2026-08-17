@@ -65,9 +65,13 @@ class _AddEditCategoryBodyState extends State<AddEditCategoryBody> {
                 isLoading: widget.isLoading,
               ),
               AppGap.h32,
-              AddEditCategorySubmitButton(
+              AddEditSubmitButton(
+                icon: isEditing
+                    ? Icons.check_circle_rounded
+                    : Icons.add_circle_rounded,
+                data: isEditing ? 'حفظ التغييرات' : 'تأكيد إضافة القسم',
                 isLoading: widget.isLoading,
-                isEditing: isEditing,
+
                 onPressed: _submit,
               ),
             ],

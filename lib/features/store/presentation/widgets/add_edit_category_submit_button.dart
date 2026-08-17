@@ -2,16 +2,19 @@ import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/utils/app_text_style.dart';
 import 'package:flutter/material.dart';
 
-class AddEditCategorySubmitButton extends StatelessWidget {
+class AddEditSubmitButton extends StatelessWidget {
   final bool isLoading;
-  final bool isEditing;
-  final VoidCallback onPressed;
 
-  const AddEditCategorySubmitButton({
+  final VoidCallback onPressed;
+  final String data;
+  final IconData icon;
+  const AddEditSubmitButton({
     super.key,
     required this.isLoading,
-    required this.isEditing,
+
     required this.onPressed,
+    required this.data,
+    required this.icon,
   });
 
   @override
@@ -44,15 +47,10 @@ class AddEditCategorySubmitButton extends StatelessWidget {
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    isEditing
-                        ? Icons.check_circle_rounded
-                        : Icons.add_circle_rounded,
-                    size: 22.rW,
-                  ),
+                  Icon(icon, size: 22.rW),
                   AppGap.w10,
                   Text(
-                    isEditing ? 'حفظ التغييرات' : 'تأكيد إضافة القسم',
+                    data,
                     style: AppTextStyle.textStyleTitleBold(
                       context,
                     ).copyWith(color: colorScheme.onPrimary, fontSize: 16.rW),
