@@ -7,15 +7,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MyOrdersPage extends StatelessWidget {
-  const MyOrdersPage({super.key});
+  final bool isAllOrders;
+  const MyOrdersPage({super.key, required this.isAllOrders});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => DeleteOrderCubit(getIt.get<OrdersRepoImpl>()),
       child: Scaffold(
-        appBar: MyOrdersAppBar(context: context),
-        body: MyOrdersBody(),
+        appBar: MyOrdersAppBar(
+          context: context,
+          text: isAllOrders ? 'جميع طلبات المستحدمين' : 'طلباتي',
+        ),
+        body: MyOrdersBody(isAllOrders: isAllOrders),
       ),
     );
   }

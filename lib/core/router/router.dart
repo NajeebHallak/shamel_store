@@ -12,7 +12,7 @@ import 'package:al_attrash/features/home/presentation/screens/save_discount_page
 import 'package:al_attrash/features/main/presentation/screens/main_page.dart';
 import 'package:al_attrash/features/order/data/model/order/order_model.dart';
 import 'package:al_attrash/features/order/data/repository/orders_repo_impl.dart';
-import 'package:al_attrash/features/order/presentation/cubit/get_user_orders/get_user_orders_cubit.dart';
+import 'package:al_attrash/features/order/presentation/cubit/get_orders/get_orders_cubit.dart';
 import 'package:al_attrash/features/order/presentation/screens/my_orders_page.dart';
 import 'package:al_attrash/features/order/presentation/screens/order_details_page.dart';
 import 'package:al_attrash/features/setting/presentation/screens/account_page.dart';
@@ -136,13 +136,35 @@ final router = GoRouter(
         return OrderDetailsPage(order: order);
       },
     ),
+    // GoRoute(
+    //   path: AppPageName.MyOrdersPage,
+    //   builder: (context, state) {
+    //     return BlocProvider(
+    //       create: (context) =>
+    //           GetOrdersCubit(getIt.get<OrdersRepoImpl>())..getUserOrders(),
+    //       child: MyOrdersPage(),
+    //     );
+    //   },
+    // ),
     GoRoute(
       path: AppPageName.MyOrdersPage,
       builder: (context, state) {
+        // استقبال القيمة من extra (وإن لم تُمرر تكون false كقيمة افتراضية)
+        bool isAllOrders = (state.extra as bool?) ?? false;
+
         return BlocProvider(
-          create: (context) =>
-              GetUserOrdersCubit(getIt.get<OrdersRepoImpl>())..getUserOrders(),
-          child: MyOrdersPage(),
+          create: (context) {
+            GetOrdersCubit cubit = GetOrdersCubit(getIt.get<OrdersRepoImpl>());
+
+            if (isAllOrders) {
+              cubit.getAllOrders();
+            } else {
+              cubit.getUserOrders();
+            }
+
+            return cubit;
+          },
+          child: MyOrdersPage(isAllOrders: isAllOrders),
         );
       },
     ),

@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 
 class MyOrdersAppBar extends AppBar {
   final BuildContext context;
-  MyOrdersAppBar({super.key, required this.context})
+  final String text;
+  MyOrdersAppBar({super.key, required this.context, required this.text})
     : super(
-        title: Text('طلباتي', style: AppTextStyle.textStyleTitleBold(context)),
+        title: Text(text, style: AppTextStyle.textStyleTitleBold(context)),
         centerTitle: true,
       );
 }

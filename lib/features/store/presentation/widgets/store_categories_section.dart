@@ -24,7 +24,7 @@ class _StoreCategoriesSectionState extends State<StoreCategoriesSection> {
     super.initState();
     // ✅ طلب جميع المنتجات افتراضياً عند تحميل الصفحة
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // BlocProvider.of<FeathredProductCubit>(context).getAllProducts();
+      BlocProvider.of<FeathredProductCubit>(context).getAllProducts();
     });
   }
 

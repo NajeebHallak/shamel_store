@@ -4,24 +4,31 @@ import 'package:al_attrash/core/wigets/custom_app_loadingIndicator.dart';
 import 'package:al_attrash/core/wigets/custom_empty_widget.dart';
 import 'package:al_attrash/core/wigets/custom_error_widget.dart';
 import 'package:al_attrash/features/order/data/model/order/order_model.dart';
-import 'package:al_attrash/features/order/presentation/cubit/get_user_orders/get_user_orders_cubit.dart';
+import 'package:al_attrash/features/order/presentation/cubit/get_orders/get_orders_cubit.dart';
 import 'package:al_attrash/features/order/presentation/widgets/order_card_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class BlocBuilderGetUserOrdersCubit extends StatelessWidget {
-  const BlocBuilderGetUserOrdersCubit({super.key});
-
+  const BlocBuilderGetUserOrdersCubit({super.key, required this.isAllOrders});
+  final bool isAllOrders;
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<GetUserOrdersCubit, GetUserOrdersState>(
+    return BlocBuilder<GetOrdersCubit, GetOrdersState>(
       builder: (context, state) {
-        if (state is GetUserOrdersLoadingState) {
+        if (state is GetOrdersLoadingState) {
           return CustomAppLoadingIndicator();
-        } else if (state is GetUserOrdersFailureState) {
-          return CustomErrorWidget(errorMessage: state.errorMessage);
-        } else if (state is GetUserOrdersSuccessState) {
+        } else if (state is GetOrdersFailureState) {
+          return CustomErrorWidget(
+            errorMessage: state.errorMessage,
+            onPressed: () {
+              isAllOrders
+                  ? BlocProvider.of<GetOrdersCubit>(context).getAllOrders()
+                  : BlocProvider.of<GetOrdersCubit>(context).getUserOrders();
+            },
+          );
+        } else if (state is GetOrdersSuccessState) {
           final List<OrderModel> orders = state.orders;
           if (orders.isEmpty) {
             return CustomEmptyWidget(

@@ -107,4 +107,22 @@ class OrdersRepoImpl implements OrdersRepo {
       return Left(ServerFailure(e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, List<OrderModel>>> getAllOrders() async {
+    try {
+      final response = await apiServer.get(endpoint: 'Orders', token: _token);
+
+      List<OrderModel> orders = (response as List)
+          .map((e) => OrderModel.fromJson(e as Map<String, dynamic>))
+          .toList();
+
+      return Right(orders);
+    } catch (e) {
+      if (e is DioException) {
+        return Left(ServerFailure.fromDioError(e));
+      }
+      return Left(ServerFailure(e.toString()));
+    }
+  }
 }

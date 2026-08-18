@@ -70,7 +70,12 @@ class _FavoritesPageState extends State<FavoritesPage> {
             if (state is FavoritesFailure && favoriteProducts.isEmpty) {
               return SliverFillRemaining(
                 hasScrollBody: false,
-                child: CustomErrorWidget(errorMessage: state.errMessage),
+                child: CustomErrorWidget(
+                  errorMessage: state.errMessage,
+                  onPressed: () {
+                    BlocProvider.of<FavoritesCubit>(context).fetchFavorites();
+                  },
+                ),
               );
             }
 

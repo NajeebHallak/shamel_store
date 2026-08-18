@@ -1,4 +1,7 @@
+import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/router/app_page_name.dart';
+import 'package:al_attrash/core/services/cache_helper.dart';
+import 'package:al_attrash/core/utils/consts.dart';
 import 'package:al_attrash/core/wigets/custom_empty_widget.dart';
 import 'package:al_attrash/features/order/data/model/request/create_order_request.dart';
 import 'package:al_attrash/features/order/data/model/request/update_order_request.dart';
@@ -25,16 +28,46 @@ class BlocBuilerCart extends StatelessWidget {
         final cartItems = cartCubit.cartItems;
 
         if (cartItems.isEmpty) {
-          return CustomEmptyWidget(
-            icon: Icons.shopping_cart_outlined,
-            subTitle:
-                'أضف بعض المنتجات الرائعة لتبدأ التسوق، أو استعرض طلباتك السابقة',
-            title: 'سلتك فارغة!',
-            iconText: 'عرض طلباتي',
-            iconInBotton: const Icon(Icons.receipt_long_outlined),
-            onPressed: () {
-              GoRouter.of(context).push(AppPageName.MyOrdersPage);
-            },
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomEmptyWidget(
+                icon: Icons.shopping_cart_outlined,
+                subTitle:
+                    'أضف بعض المنتجات الرائعة لتبدأ التسوق، أو استعرض طلباتك السابقة',
+                title: 'سلتك فارغة!',
+                iconText: 'عرض طلباتي',
+                iconInBotton: const Icon(Icons.receipt_long_outlined),
+                onPressed: () {
+                  GoRouter.of(context).push(AppPageName.MyOrdersPage);
+                },
+              ),
+              if (CacheHelper.isAdmin) ...[
+                AppGap.h16,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24.rW),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        GoRouter.of(
+                          context,
+                        ).push(AppPageName.MyOrdersPage, extra: true);
+                      },
+                      icon: const Icon(Icons.admin_panel_settings_outlined),
+                      label: const Text('عرض جميع طلبات المستخدمين'),
+                      style: OutlinedButton.styleFrom(
+                        padding: EdgeInsets.symmetric(vertical: 12.rH),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: Consts.kBorderRadius,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
           );
         }
 

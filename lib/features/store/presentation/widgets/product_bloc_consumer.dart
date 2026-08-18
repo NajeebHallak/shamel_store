@@ -1,6 +1,7 @@
 import 'package:al_attrash/core/localization/l10n/app_localizations.dart';
 import 'package:al_attrash/core/wigets/custom_empty_widget.dart';
 import 'package:al_attrash/core/wigets/custom_error_widget.dart';
+import 'package:al_attrash/features/store/presentation/cubit/category_cuibit/featured_category_cubit.dart';
 import 'package:al_attrash/features/store/presentation/cubit/feathred_product/feathred_product_cubit.dart';
 import 'package:al_attrash/features/store/presentation/widgets/product_shimmer.dart';
 import 'package:al_attrash/features/store/presentation/widgets/store_products_section.dart';
@@ -69,12 +70,16 @@ class ProductBlocConsumer extends StatelessWidget {
         } else if (state is FeathredProductFailure) {
           return CustomErrorWidget(
             errorMessage: state.errorMessag,
-            onPressed: () {},
+            onPressed: () {
+              BlocProvider.of<FeaturedCategoryCuibit>(context).getCategory();
+            },
           );
         } else if (state is FetchAllProductsFailure) {
           return CustomErrorWidget(
             errorMessage: state.errorMessag,
-            onPressed: () {},
+            onPressed: () {
+              BlocProvider.of<FeaturedCategoryCuibit>(context).getCategory();
+            },
           );
         }
         {

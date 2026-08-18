@@ -26,9 +26,10 @@ class CategoryBlocConsumer extends StatelessWidget {
         if (state is CategoryCuibitSuccess) {
           return StoreCategoriesSection(categoryModel: state.categoryModel);
         }
-        {
+        if (state is CategoryCuibitLoding) {
           return CatedgoryShimmer();
         }
+        return SizedBox();
       },
     );
   }

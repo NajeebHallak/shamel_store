@@ -13,7 +13,8 @@ class DeleteOrderCubit extends Cubit<DeleteOrderState> {
     emit(DeleteOrderLoading());
 
     final result = await orderRepo.deleteOrder(orderId: orderId);
-
+    // 👈 التأكد من أن الكيوبت لا يزال يعمل ولم يتم إغلاقه
+    if (isClosed) return;
     result.fold(
       (failure) => emit(DeleteOrderFailure(errorMessage: failure.errorMassage)),
       (_) => emit(DeleteOrderSuccess()),

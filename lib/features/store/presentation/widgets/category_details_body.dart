@@ -1,5 +1,6 @@
 import 'package:al_attrash/core/constants/app_responsive_constants.dart';
 import 'package:al_attrash/core/router/app_page_name.dart';
+import 'package:al_attrash/core/services/cache_helper.dart';
 import 'package:al_attrash/core/utils/app_text_style.dart';
 import 'package:al_attrash/core/utils/confirm_delete_dialog.dart';
 import 'package:al_attrash/features/store/data/model/category_model/category_model.dart';
@@ -406,25 +407,29 @@ class CategoryDetailsHeaderCard extends StatelessWidget {
               ),
               AppGap.w12,
               // أزرار التحكّم السريعة (Edit & Delete)
-              Row(
-                children: [
-                  _ActionButton(
-                    icon: Icons.edit_rounded,
-                    color: colorScheme.primary,
-                    backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
-                    onTap: onEdit,
-                    tooltip: 'تعديل القسم',
-                  ),
-                  AppGap.w8,
-                  _ActionButton(
-                    icon: Icons.delete_outline_rounded,
-                    color: colorScheme.error,
-                    backgroundColor: colorScheme.error.withValues(alpha: 0.1),
-                    onTap: onDelete,
-                    tooltip: 'حذف القسم',
-                  ),
-                ],
-              ),
+              if (CacheHelper.isAdmin) ...[
+                Row(
+                  children: [
+                    _ActionButton(
+                      icon: Icons.edit_rounded,
+                      color: colorScheme.primary,
+                      backgroundColor: colorScheme.primary.withValues(
+                        alpha: 0.1,
+                      ),
+                      onTap: onEdit,
+                      tooltip: 'تعديل القسم',
+                    ),
+                    AppGap.w8,
+                    _ActionButton(
+                      icon: Icons.delete_outline_rounded,
+                      color: colorScheme.error,
+                      backgroundColor: colorScheme.error.withValues(alpha: 0.1),
+                      onTap: onDelete,
+                      tooltip: 'حذف القسم',
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
 
